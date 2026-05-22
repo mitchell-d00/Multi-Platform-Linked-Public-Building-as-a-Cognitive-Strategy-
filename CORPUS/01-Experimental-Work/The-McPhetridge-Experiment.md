@@ -1,0 +1,11 @@
+# The McPhetridge Experiment
+
+By Mitchell D. McPhetridge
+
+⸻
+
+When people first encounter my experiment, they often assume it was simply an informal test of whether Google or various AI systems return consistent answers. That interpretation is understandable, but it misses the actual target of the work. What I sought to examine was a deeper and more philosophically significant question: whether the semantic layer of the public information ecosystem exhibits observer-dependent variability or observer-invariant stability. In other words, does informational structure collapse differently for different minds, or does it function as a shared, externally maintained system? To investigate this, I used my own name as a uniquely stable semantic anchor and asked independent observers—across different platforms, devices, locations, and linguistic variations—to retrieve the conceptual structures associated with it. Their remarkably consistent results were not evidence of "Google behaving as expected," but rather evidence of a stable semantic attractor embedded in the public information field.
+
+This matters because several strands of informational subjectivism—including informational solipsism, observer-dependent collapse theories, and certain simulationist models—predict systematic divergence across observers querying the same informational environment. Had those models been correct, we should have observed distinct ontologies, divergent conceptual mappings, or personalized semantic structures emerging from identical queries. Instead, every observer encountered the same attractor: the same conceptual clusters, the same relational structures, the same semantic architecture. That recurrence indicates that the meaning structures within this domain are not generated internally by each observer but are drawn from a shared, mechanically stabilized external field. The McPhetridge Experiment therefore does not merely comment on algorithmic consistency; it provides a bounded empirical constraint on observer-dependent information cosmologies and supports the view that, at least at the level of public semantic systems, we participate in a collective informational reality rather than constructing private semantic worlds.
+
+**Reference:** https://philpapers.org/rec/MCPCAC
