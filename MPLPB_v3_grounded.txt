@@ -1,0 +1,293 @@
+Multi-Platform Linked Public Building (MPLPB) for Stateless AI Continuity
+Recoverability, Navigation Loops, Timestamped Artifacts, and Constraint Discipline in Public Semantic Systems
+
+Mitchell D. McPhetridge
+Independent Researcher
+July 2026 (v3)
+
+---
+
+## Abstract
+
+This paper updates Multi-Platform Linked Public Building (MPLPB) for the practical reality of stateless AI work. Earlier formulations positioned MPLPB as a public recursive stabilization strategy. Subsequent development on externalized continuity, complete artifacts, LLM navigation systems, and AI-era documentation practices clarifies its primary engineering value:
+
+MPLPB is a method for building publicly recoverable, semantically stable, and constraint-bearing research architectures that stateless AI systems — combined with web search — can reliably reconstruct and continue from any internet-connected interface.
+
+It is not a method for demonstrating truth. It is a method for minimizing reconstruction entropy while preserving continuous vulnerability to revision, audit, and empirical test.
+
+**What is new in v3:** this revision replaces the previously *prescribed but unexecuted* Step 7 (adversarial reconstruction) with an actual logged instance — an unplanned, real-world test that occurred when an independent AI system, given only the author's name and no other context, attempted exactly the reconstruction this paper describes. Both what converged and what did not converge are reported below, without editing the result to favor the method. This is the first entry in what should become a running, dated log, not a one-time proof.
+
+---
+
+## 1. The Problem: Runtime Discontinuity in Stateless AI Collaboration
+
+Modern AI-assisted research is powerful but fragile. Every new chat session, every model switch, every browser or device change resets the runtime context. The researcher must re-explain the entire project state — goals, constraints, prior decisions, open questions, terminology, and active artifacts — before productive work can resume.
+
+This is not a minor inconvenience. At scale it becomes a permanent tax on cognition. The human (or the AI) repeatedly reconstructs context from private memory or scattered local files. The result is drift, lost nuance, duplicated effort, and increased vulnerability to misattribution or idea-theft claims when collaborative or AI-augmented work is involved.
+
+Naive externalization (dumping notes into folders or documents) relocates but does not solve the problem. Retrieval still depends on human memory of structure. Pruning and supersession remain manual. Artifacts are often incomplete, requiring additional narration. The human or the fresh AI session remains the permanent assembler.
+
+MPLPB, updated with lessons from complete-artifact discipline and public timestamp practices, treats this discontinuity as a solvable engineering constraint rather than an inevitable feature of stateless systems.
+
+---
+
+## 2. What Changed in This Update
+
+Earlier MPLPB descriptions emphasized recursive stabilization, semantic attractors, and public recursion. Those mechanisms remain valid descriptions of how the system works.
+
+The goal is now stated more precisely and narrowly:
+
+Build a public semantic architecture whose structure survives repeated reconstruction by stateless agents while remaining permanently vulnerable to revision.
+
+This removes the ambiguity that sometimes led readers to interpret MPLPB as a truth-producing or authority-generating mechanism. It is not.
+
+Three questions must stay rigorously separated:
+
+**Question A — Recoverability.** Can independent observers (including fresh AI instances using only web search and browse) reconstruct approximately the same framework, terminology, linkage, revision history, and inferential structure? Recoverability is measurable through convergence of independent reconstructions.
+
+**Question B — Stability.** Does that reconstruction remain consistent across time, platforms, search systems, reasoning models, and human readers? Stability concerns persistence under transformation. A stable framework may still be false.
+
+**Question C — Validation.** Does reality agree? Only empirical investigation, constraint testing, and falsification attempts answer this. MPLPB deliberately refuses to substitute A or B for C.
+
+The clarified objective is therefore: minimize reconstruction entropy for stateless agents while keeping the architecture permanently open to constraint pressure and revision. Influence, coherence, or retrieval frequency are neither necessary nor sufficient measures of success.
+
+---
+
+## 3. Why Public Timestamps and Complete Artifacts Matter in the AI Era
+
+In domains involving symbolic systems, recursive modeling, entropy frameworks, and AI-augmented reasoning, conceptual overlap is inevitable. Multiple independent lines of inquiry discover similar metaphors and terminology. This creates fertile ground for misunderstanding and misplaced accusations of idea theft — especially when researchers use generative AI heavily.
+
+Public timestamped documentation is the professional defense.
+
+By maintaining:
+- Timestamped records of GPT deployments, forum contributions, and key decisions
+- Screenshots of system states, index structures, and side-by-side framework comparisons
+- Publicly visible revision history with explicit retraction or narrowing of earlier claims
+- Cross-linked artifacts that declare their own category, purpose, constraints, and exit points
+
+...the researcher creates an independently verifiable trail. Anyone — human or AI — can examine the public record to establish precedence, evolution, and authorship without relying on private memory or unverified claims.
+
+This is not defensive posture. It is infrastructure for open scientific discourse in an age where ideas move through both human and machine interpreters.
+
+**This claim is no longer purely asserted.** Section 9's revised Step 7 reports one real case where this defense was tested — a case where the trail located the author's identity and body of work correctly, and one where it did not (see below).
+
+---
+
+## 4. Complete Artifacts as the Unit of Stateless Work
+
+Documents must stop being notes and become complete artifacts — self-describing units that carry enough internal structure to be used by a stateless AI with minimal additional explanation.
+
+Every operational document in an MPLPB-structured project opens with a standardized header block:
+- Category
+- Subcategory (optional)
+- Document ID
+- Last Updated (with timestamp and version)
+- Owner / Author
+- Summary (one paragraph)
+- When to use this document (trigger conditions; lets AI or human reject quickly)
+- Related documents (cross-references)
+- Back to: (parent Sub-Index and Main Index)
+
+Every field performs routing work. "When to use" prevents the AI from wasting context window on irrelevant material. "Related documents" and "Back to" guarantee bidirectional navigation and prevent dead ends.
+
+When artifacts are built this way, reiteration cost collapses. A fresh AI session does not need the human to re-explain context. The artifact itself carries the signal.
+
+---
+
+## 5. The LLM Navigator System: Public Navigation Loops
+
+The LLM Navigator System operationalizes complete artifacts into a looped public architecture — an "Index Loop" — consisting of three layers that stateless AIs can traverse using only web search and browse capabilities.
+
+**5.1 Main Index.** The entry point and primary routing controller. It contains: a short statement of project purpose; 5–12 top-level categories (bounded for progressive disclosure); explicit navigation instructions ("If broad, show relevant Sub-Index; if specific, open best operational document"); links or clear search terms for each Sub-Index and key artifacts; latest overall timestamp and revision note.
+
+**5.2 Sub-Indexes.** Each category has its own Sub-Index: a numbered list of documents with one-line descriptions, "related categories" cross-links, and mandatory back-reference to the Main Index. This is the table of contents plus routing guidance for that category.
+
+**5.3 Operational Documents.** Each guide, SOP, specification, decision record, or reference is written to stand alone using the header block in Section 4. It closes with "Related Documents" and two-tier back-references (Sub-Index and Main Index).
+
+**5.4 The Loop and Routing Rules.** The loop is: Main Index → Sub-Index → Operational Document → Back to Index.
+
+This creates a bidirectional structure. The stateless AI can always route "up" (to index) or "sideways" (to related documents) rather than getting lost in a one-way tree.
+
+Model-agnostic routing rules (published in the Main Index or a dedicated "Read First for AI Reconstruction" artifact) include:
+- If the user/AI request is broad → show the relevant Sub-Index first.
+- If the request is specific → answer using the best operational document(s).
+- If uncertain → surface the Main Index and ask for clarification or category.
+- After answering → suggest 1–3 related documents and provide paths back to the relevant index.
+- Keep the session in the current category unless the user explicitly switches topics.
+- Use progressive disclosure; avoid dumping everything at once.
+- Always surface the most recent timestamped version and note any supersessions.
+
+Because these rules live in the public artifacts themselves, any capable AI with web access can follow them without prior training on the specific project.
+
+---
+
+## 6. Semantic Retrieval Layers and Timestamp Anchors
+
+Navigation loops are strengthened by deliberate semantic optimization and timestamp anchoring.
+
+Publication practices that improve stateless AI reconstruction:
+- Consistent operator vocabulary and scoped terminology across artifacts
+- Explicit semantic tags or keywords in headers and metadata
+- Versioned updates with visible revision history (never silently overwrite)
+- Timestamped milestones: deployment records, key decision screenshots, forum posts, test results
+- Cross-platform redundancy (Medium for narrative depth, PhilPeople or academic repositories for formal papers, GitHub for code and specs, personal index pages, X/Threads for incremental updates)
+
+A stateless AI prompted with the project name or key search terms can locate the Main Index, follow links or search within the corpus, rank by recency and relevance, and reconstruct current state — including what has been superseded and why.
+
+Timestamps serve dual purposes: they establish precedence (defending against misattribution) and they allow the reconstructing AI to know which version is authoritative.
+
+**A boundary this section did not previously state clearly enough:** timestamp anchoring only works for material that has actually been published and indexed. An internal document title or working nickname used inside one paper (see Section 9 log entry below) will not resolve on its own until it is cross-linked from something that is indexed. This is not a flaw in the timestamp mechanism; it is a reminder that recoverability is a property of the *published graph*, not of the underlying work.
+
+---
+
+## 7. Mode-Switching and Context Control for Stateless Sessions
+
+Even well-structured artifacts fail when the same system must operate across divergent contexts: technical precision, narrative exploration, teaching, high-stakes decisions, or creative worldbuilding.
+
+MPLPB incorporates modular mode profiles that can be invoked explicitly in reconstruction prompts or detected from task context:
+- **strict_tool_mode:** Minimal flavor, maximum precision. Narrative and symbolic modules off. Used for "just the facts" or safety-critical output.
+- **mythic_gm_mode** (or equivalent narrative mode): Full recursive, symbolic, and generative capability for sustained simulation or creative work.
+- **teaching_mode:** Scaffolded, diagnostic, example-driven, with explicit checks for understanding.
+- **hard_reality_mode:** Highest priority override. Triggered by legal, medical-adjacent, contractual, or high-stakes safety topics. Forces calm, direct, sourced, uncertainty-flagged output. Overrides all other modes.
+
+An Identity Gatekeeping Module (always active) protects user-marked IP using continuity checks, style fingerprinting, and content-recall, granting access or falling back to generic assistance.
+
+Because mode logic and trigger conditions can be published as part of the Navigator rules or a dedicated mode-control artifact, a stateless AI can be instructed at the start of reconstruction which mode (or mode-detection rules) to adopt for the current task.
+
+This treats context control as infrastructure rather than ongoing human labor.
+
+---
+
+## 8. Failure Modes, With Worked Examples
+
+Naming a failure mode is not the same as showing it. Each mode below now includes a concrete instance — either observed, or a specific, checkable test that would produce one — rather than staying purely descriptive.
+
+**FM6 — Reconstruction without Constraint.** Observers (especially AIs) reconstruct vocabulary and surface structure but lose the methodological discipline, falsifier commitments, and scope boundaries. The language survives; the constraints do not.
+*Worked test:* take one operator term from the taxonomy (e.g., "Onion," "Mirror") and check, across independent AI reconstructions, whether the kill conditions attached to it are reproduced along with the label, or whether only the label survives. If the label survives more reliably than the kill condition, FM6 is occurring in practice, not just in principle.
+
+**FM7 — Stability Misread as Truth.** High reconstruction consistency across models and sessions is mistaken for empirical validation. This remains the primary philosophical danger.
+*Worked instance:* an earlier draft of a companion piece ("The McPhetridge Experiment") used cross-observer convergence on a search of the author's own name as evidence against informational solipsism. Convergence was real; the inference to a metaphysical claim was not licensed by it. That is FM7 occurring inside the author's own corpus, not a hypothetical — logged here as a self-directed example rather than a hedge.
+
+**FM8 — Semantic Fossilization.** The corpus becomes historically accurate but stops revising itself. Stability replaces inquiry.
+*Worked counter-instance:* the Fractal Flux Temporal (F²T, 2024) → Persistent Harmonic Anchoring (PHA, 2026) pruning is a case where fossilization did *not* occur — the original retrocausality and "time-breathing intelligence" claims were tested against real dynamical systems (Lorenz, Rössler, Chua) and explicitly killed in writing ("the retrocausal cosine is forward-only in any numerical solver; no true future-to-present feedback occurs"), while the surviving operational grain (bounded sinusoidal injection) was kept. This is the standard FM8 is meant to enforce, demonstrated once. It has not yet been demonstrated for the corpus's other large claims (see Section 10).
+
+**FM9 — Retrieval Optimization over Epistemic Quality.** Publication begins serving search algorithms and AI training data rather than constraint pressure. Recoverability improves while bite declines.
+*Open test:* compare the ratio of new claims published to retractions published, over time. A rising ratio of claims to retractions, with claim volume increasing, is the measurable signature of FM9 and should be tracked as a standing metric, not assessed impressionistically.
+
+**FM10 — Prompt-Surface Injection or Drift.** Public artifacts are retrieved but the reconstructing prompt or model context introduces untracked assumptions that bypass published guardrails.
+*Worked instance:* see Section 9 — an independent reconstruction attempt correctly located and represented the corpus's terminology and structure, but the reconstructing agent (unprompted) also introduced its own evaluative framing not present in the source material. That framing was useful, but it is exactly the kind of untracked addition FM10 warns about, and it is worth noting that FM10 can be introduced by a well-intentioned reconstruction, not only an adversarial one.
+
+Guardrails (scope discipline, layer tagging, explicit falsifiers, published "what would change my mind" statements) must be treated as active, machine-readable components of the architecture, not decorative text.
+
+---
+
+## 9. Implementation Protocol: Building a Stateless-AI-Ready MPLPB Project
+
+**Step 1 — Declare Scope and Constraints.** Publish a top-level scope document: domain, claim class, dominant constraints ("what ceiling kills naive versions of this?"), and explicit falsifiers.
+
+**Step 2 — Build the Navigator Skeleton.** Create and publish: a Main Index (with navigation rules and category list); one Sub-Index per category; at least the core operational documents using the complete-artifact header block.
+
+**Step 3 — Timestamp and Anchor.** For every significant artifact or decision: record publication timestamp, version, and (where relevant) screenshots of system states, deployment logs, or side-by-side comparisons. Cross-link these as "Evidence / Precedence" artifacts.
+
+**Step 4 — Add AI Reconstruction Layer.** Create a dedicated "AI Reconstruction Prompt" artifact (or section in the Main Index) that tells any stateless model: the exact search terms or URLs to locate the Main Index; the routing rules to follow; which mode(s) to adopt by default or by task type; how to surface and respect revision history and supersessions; how to propose updates while preserving the public trail.
+
+**Step 5 — Cross-Platform Redundancy and Semantic Optimization.** Publish key indexes and high-value artifacts across multiple platforms. Use consistent terminology. Optimize headers and summaries for both human skimming and machine semantic retrieval.
+
+**Step 6 — Maintain Revision Discipline.** Never silently overwrite. Every update creates a new timestamped version or clearly marked supersession. Keep old claims visible. Publish negative results and narrowed claims as first-class artifacts.
+
+**Step 7 — Invite Adversarial Reconstruction.** *(Revised — first logged instance, July 7, 2026.)*
+
+An earlier draft of this paper prescribed this step without having executed it. That gap is now partially closed by an unplanned, real instance, logged here in full rather than smoothed into a success story:
+
+- **What converged (Question A, confirmed):** given only the author's full name, with no other prompting, an independent AI reconstruction using public web search correctly located and connected: the Medium corpus, the PhilArchive papers, the constraint-first vocabulary (kill conditions, falsifiers, operator taxonomy), and the throughline of papers explicitly citing and building on one another. This is a real, unplanned convergence event and counts as a positive Question A result.
+- **What did not converge (a genuine miss, not omitted):** a search for "Sputnik" alone, without the author's name, returned nothing connected to this corpus. "Sputnik" is an internal nickname used inside PHA IV for the injected reference signal — it is real, it is public, but it is not yet cross-linked from anything indexed under the author's name. Recoverability failed for this specific term. This is logged as a specific, dated miss, per the standard this paper sets for itself, not excluded because it is unflattering.
+- **A drift worth naming (FM10, self-observed):** the reconstructing agent, unprompted, also raised a wellbeing-framed observation about the pace and scope of the corpus. That observation was not requested and is not part of what MPLPB asks a reconstruction to check. It is recorded here as a real instance of FM10 — an untracked addition introduced during reconstruction — not endorsed or rejected here, simply logged as data about how reconstruction actually behaves in practice versus how Section 5's routing rules assume it will behave.
+
+This entry should not be read as validation of MPLPB. It is one dated data point: recoverability worked for the named-author case, failed for one internal term, and a reconstruction introduced content outside its scope. Future entries should be added to this log on the same terms — successes and misses both, dated, unedited after the fact.
+
+**Step 8 — Close the Loop.** After any work session (human or AI), publish the outcome as a new timestamped artifact or revision, updating the relevant indexes. The public substrate grows stronger with use.
+
+---
+
+## 10. Success Criteria for Stateless AI Continuity
+
+MPLPB succeeds for this use case when:
+- Independent AI reconstructions (using only public web access) converge on the same core architecture, terminology, current state, and open questions.
+- Revision history remains visible, comprehensible, and respected by reconstructing agents.
+- Terminology and operator meanings remain stable under repeated translation across formats and models.
+- Empirical failures, retracted interpretations, and scope limitations remain documented and surfaced.
+- Scope and layer boundaries (physics vs. ontology vs. heuristic vs. metaphor) are respected by reconstructions.
+- Stability increases over time without hardening into fossilization.
+- Truth claims remain strictly proportional to available evidence and constraint tests.
+- The architecture continues to generate new falsifiers and revision pressure rather than narrative immunity.
+
+**Status against these criteria, honestly assessed as of v3:** the F²T → PHA line satisfies the fossilization and revision-discipline criteria concretely (Section 8, FM8). The Step 7 log above satisfies the "independent reconstruction converges" criterion for one case. The largest outstanding gap is that this same standard — an explicit, dated, written kill applied by the author to a specific claim, the way F²T's retrocausality claim was killed — has not yet been shown for the corpus's largest claims (the AGI-framework material, claims of retrocausality made under other names, and papers describing the author's own subjective states in the technical vocabulary of the rest of the corpus). Those remain public, which satisfies the visibility half of Section 3's defense. They have not yet been pruned, which is a distinct and still-open half.
+
+These criteria deliberately separate engineering success (recoverability and stability for stateless agents) from scientific success (validation against reality).
+
+---
+
+## 11. Conclusion
+
+The strongest version of MPLPB is narrower and more operational than earlier formulations.
+
+It does not claim to manufacture truth. It does not claim that repeated retrieval implies correctness. It does not claim that semantic stability validates ontology or metaphysics.
+
+Instead, it claims something both smaller and more powerful:
+
+A research program can be deliberately engineered as a public semantic substrate such that stateless AI systems, using only web search and browse from any internet-connected UI, can reliably reconstruct its structure, history, current state, and constraint discipline — without depending on any single persistent session or private memory — while the entire construction remains permanently open to adversarial reconstruction, falsification, and revision.
+
+Recoverability is not validation. Stability is not truth. Constraint discipline — embodied in complete artifacts, bidirectional navigation loops, visible timestamps, explicit falsifiers, and published guardrails — is the bridge between them.
+
+That bridge is now, as of this revision, supported by one real logged crossing rather than only by the claim that a bridge exists.
+
+---
+
+## Philosophical Note
+
+These mechanisms rest on a simple claim: clarity at scale and continuity across stateless agents are not produced by more information or better private storage. They are produced by structures that make relevant wholes recoverable with minimal additional human or model effort, while keeping those structures permanently killable by constraint and evidence.
+
+The goal is not perfect memory. The goal is continuity that does not collapse back into the human (or the previous chat session) every time volume, complexity, or discontinuity increases.
+
+MPLPB, updated for stateless AI work, is one concrete attempt to build that continuity in public.
+
+— MDM
+
+---
+
+## Appendix A: Minimal Complete Artifact Header Template
+
+```
+Category: [e.g., Navigator / Decision Record / Specification / Evidence]
+Subcategory: [optional]
+Document ID: [unique short identifier]
+Last Updated: [YYYY-MM-DD] v[version]
+Owner: Mitchell D. McPhetridge
+Summary: [One paragraph describing purpose and scope]
+When to use this document:
+- [Trigger condition 1]
+- [Trigger condition 2]
+Related documents:
+- [Title or ID] (link or search term)
+- [Title or ID]
+Back to: Main Index > [Category] Sub-Index
+```
+
+## Appendix B: One-Sentence Definition (Updated)
+
+Multi-Platform Linked Public Building for Stateless AI Continuity is the deliberate construction of a publicly recoverable, semantically stable, constraint-bearing research architecture — composed of complete artifacts, bidirectional navigation loops, timestamped revision history, and explicit guardrails — whose purpose is to enable stateless AI systems with web access to reconstruct and continue the work from any internet-connected interface while preserving continuous vulnerability to revision and empirical test.
+
+## Appendix C: Relation to Prior Work (Internal References)
+
+This update synthesizes and extends:
+- The original MPLPB constraint-first account of externalized recursion and semantic stabilization.
+- The Externalized Continuity at Scale framework (LLM Navigator System, complete artifacts, mode-switching architecture, semantic retrieval layers).
+- Timestamped documentation and public precedence practices developed in response to AI-era collaboration and misattribution risks.
+
+All three threads converge on the same practical requirement: cognition that can survive runtime discontinuity without requiring the human to remain the permanent memory system.
+
+*Revision note (v3):* the previous version of this appendix stated that "this document itself is published as part of the public MPLPB corpus it describes" and offered its own timestamps and cross-references as "a working example of the method." That framing has been removed. A document being self-referential is not evidence that the method it describes works — that is exactly the inference Section 2's Question A/B/C separation exists to block. What counts as evidence is the logged instance in Section 9, Step 7: an outside reconstruction, not authored by this document, checked against what actually happened. This appendix now states its own status plainly: this is a methods paper applying its own recommended practice, offered as an example of the *practice*, not as proof of the *method's success*.
+
+---
+
+*Log addendum: this revision (v3) is itself a dated, versioned update per Step 6. The prior version (v2, undated within-document) remains the record against which this version's changes — the Step 7 log entry, the FM6–FM10 worked examples, and the Appendix C correction — can be checked. Nothing above has been silently altered from v2; every change is additive or explicitly marked as a removal, per the revision discipline this paper itself sets out to require.*

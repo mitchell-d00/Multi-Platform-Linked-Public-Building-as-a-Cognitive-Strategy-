@@ -1,0 +1,180 @@
+Category: Specification / Architecture
+Subcategory: Knowledge Infrastructure
+Document ID: SPINNING-002
+Last Updated: 2026-07-09 v2
+Owner: Mitchell D. McPhetridge
+Summary: Spinning is an infrastructure specification for externalizing knowledge into a navigable graph and using an off-the-shelf, untrained language model purely as a reasoning-and-traversal engine over that graph. It replaces v1's framing of Spinning as a proposed *training paradigm* with the narrower, buildable claim that this separation works today, with no training run, on consumer hardware operated by a single person.
+When to use this document:
+- Designing or evaluating a retrieval architecture that must not depend on a model's parametric memory
+- Positioning Spinning against RAG, RETRO, GraphRAG, or knowledge-graph-plus-LLM systems
+- Onboarding a stateless AI session that needs to understand what Spinning actually claims, and what it does not
+Related documents:
+- MPLPB v3 — Multi-Platform Linked Public Building for Stateless AI Continuity (parent framework; Section 7 relation)
+- Rabbit Hole Internet Indexer Blueprint v2 (the adapter/index/search layer Spinning runs on top of)
+- Externalized Continuity at Scale, Expanded (Navigator loop and mode-control infrastructure Spinning composes with)
+Back to: Main Index > Specification / Architecture Sub-Index
+
+---
+
+# Spinning (v2)
+
+## Infrastructure for Reentrant Graph Navigation, Not a New Model
+
+Mitchell D. McPhetridge
+
+Independent Researcher
+
+July 2026 (v2)
+
+---
+
+## Abstract
+
+Version 1 of this paper proposed Spinning as an architecture in which a language model is trained primarily on syntax, reasoning, and graph navigation, while knowledge is stored externally as a continuously evolving semantic graph rather than compressed into parameters. Stated that way, the claim required a new training run — infrastructure that is not buildable by one person on consumer hardware, and therefore a claim this paper's own portability standard cannot support.
+
+This revision narrows and grounds the claim. Spinning is not a training paradigm. It is a **usage protocol and infrastructure specification**: take an existing, already-pretrained, off-the-shelf language model exactly as it ships — no fine-tuning, no additional training run — and, purely through system-level instruction and tool use, force every substantive answer through a reentrant retrieval loop over an externally maintained graph rather than through the model's parametric recall. The model supplies language, reasoning, and traversal. It is never permitted to answer from memory alone when the graph can be queried instead.
+
+The falsifiable core of the claim is stated explicitly in Section 6: if the hub model still answers correctly when the external graph is empty or disconnected, the architecture has failed — the model is doing what it always did, and the graph is decorative.
+
+This version is deliberately buildable, testable, and constrained to what a single person can run today, on hardware they already own, with no training infrastructure.
+
+*Draft revision note: an early draft of this v2 abstract described the hub model as "untrained." That word was ambiguous on a first read — it could be misread as claiming the hub model itself has no pretraining, rather than the intended meaning, that no additional training run is performed on it for this protocol. The rest of the paper already made the intent clear (Section 1 explicitly says "given an existing, untrained, off-the-shelf language model"), but the abstract is read first and in isolation more often than any other section, so it was reworded before this document was finalized rather than left to be clarified only downstream. This is logged here, per this corpus's own revision-discipline standard (MPLPB §9, Step 6), rather than silently corrected.*
+
+---
+
+## 1. What Changed From v1
+
+v1 argued that language modeling and knowledge storage are two different jobs that compete for the same parameters, and proposed resolving that by training a model that only does the first job. That argument is not wrong as a critique — it is a real, live position in the field, not unique to this paper — but the proposed *resolution* assumed access to training infrastructure the rest of this author's corpus explicitly does not assume elsewhere (see MPLPB §1, Rabbit Hole §1: no component should require a specific vendor, cloud, or hardware tier).
+
+v2 keeps the diagnosis and replaces the resolution. Instead of training a new hub, Spinning treats an existing, already-pretrained frontier model as the hub, unmodified and with no additional training applied, and does all of the actual engineering work in the external layer: the graph, the adapters, the retrieval loop, and — critically — a system-level instruction that forbids the model from treating its own weights as an acceptable knowledge source when a query can instead be routed through the graph.
+
+This is a smaller claim. It is also one that can be built, run, and falsified by one person, which the original could not.
+
+---
+
+## 2. The Infrastructure Claim
+
+**Claim:** A reentrant, externally-graphed knowledge architecture can be operated with:
+- an off-the-shelf language model accessed via a standard completions API (no fine-tuning, no training run),
+- a semantic graph or index built with the same vendor-neutral adapter pattern described in the Rabbit Hole blueprint (local disk, cloud bucket, or crawl target — the graph does not care which),
+- and consumer hardware — the reference case for this paper is a browser session on an iPad 9, which has no local compute burden because all indexing, embedding, and inference happen on remote services the adapter layer talks to.
+
+The consumer-hardware case is not the thesis. It is the falsifier for a different, quieter claim buried in v1: that this architecture secretly requires infrastructure most individuals don't have. If it runs from a browser tab on entry-level hardware, that claim is dead. If it doesn't, the architecture needs to be redesigned until it does.
+
+The actual contribution is the graph and retrieval-loop design — the UI is downstream of it and interchangeable. A terminal, a chat client, or a purpose-built interface would all sit on the same underlying loop without changing it. This mirrors the portability contract Rabbit Hole states for its source adapters (§2): the interface changes, the architecture does not.
+
+---
+
+## 3. Construction Rather Than Compression
+
+The hub model's job is:
+
+- syntax
+- semantics
+- reasoning
+- discourse
+- graph navigation
+
+It is *not* asked to have memorized the content it reasons over. Where it has memorized content anyway (frontier models are trained on enormous corpora and cannot be made to forget), the protocol's job is to make that memory irrelevant to the answer — every substantive claim must be traceable to a graph node retrieved during the session, not asserted from the model's own training.
+
+This is a discipline imposed on *usage*, not a property trained into the *weights*. That distinction is the entire difference between v1 and v2.
+
+---
+
+## 4. The Reentrant Loop
+
+The traversal loop is unchanged in shape from v1, but is now specified as an actual retrieval algorithm rather than left as metaphor:
+
+```
+Query
+  → Semantic Anchor        (embed query, locate nearest graph nodes)
+  → Relationship Expansion (traverse edges: citations, supersessions,
+                             cross-references, tags)
+  → Constraint Filtering   (permissions, recency, scope boundaries,
+                             explicit falsifiers attached to nodes)
+  → Graph Reentry          (fold retrieved nodes back into context)
+  → Updated Context
+  → Reasoning              (hub model reasons over retrieved material only)
+  → Repeat if the model's own confidence or a stated gap requires
+    a second pass
+```
+
+This is a multi-hop retrieval algorithm in the RAG/GraphRAG family (see §7), not a novel computational primitive. What is specific to Spinning is the requirement that *every* pass — not just the first — goes through the same loop, including follow-up questions within a session, and that the system prompt explicitly forbids the model from short-circuiting the loop when it "already knows" the answer.
+
+---
+
+## 5. Why Density Matters
+
+Retrieval quality depends less on total document count than on how densely connected the graph is. A small, tightly cross-linked corpus with consistent terminology produces a shorter, more reliable traversal path than a large corpus of unrelated documents.
+
+This is where Spinning composes directly with the rest of this author's infrastructure rather than requiring anything new:
+
+- **Complete artifacts** (MPLPB §4, Externalized Continuity §2) are exactly the graph nodes Spinning needs — self-describing, with declared category, scope, and cross-references already built in.
+- **The Navigator loop** (Externalized Continuity §3) is the human-legible version of the same reentrant structure Spinning runs for the model: Main Index → Sub-Index → Document → Back, versus Query → Anchor → Expansion → Filter → Reentry.
+- **The Rabbit Hole indexer** (§1.1–1.5) is the literal adapter and index layer Spinning's graph runs on. Nothing in Spinning requires a different indexing approach than the one already specified there.
+
+Spinning does not ask this author to build new infrastructure. It asks for a specific, disciplined way of pointing an unmodified model at infrastructure that already exists in this corpus.
+
+---
+
+## 6. Falsifier
+
+Stated explicitly, as MPLPB's own standard requires (MPLPB §8–9):
+
+**If the hub model, denied access to the graph or given an empty/disconnected graph, still answers a graph-dependent query correctly and with specific detail, the architecture has failed.** That result would mean the model's parametric memory is doing the work the graph was supposed to do, and the "externalized knowledge" framing is not actually in effect — it would be decoration on top of ordinary model recall.
+
+This is a concrete, checkable test: take a set of queries whose correct answers depend on content that exists *only* in the graph (a private index, an unpublished document, a term specific to this corpus), run them with the graph connected and disconnected, and compare. A model that performs comparably in both conditions has falsified the claim for that content class.
+
+This test has not yet been run. It is logged here as the first required step before any stronger claim is made, following the same discipline MPLPB applied to its own Step 7 (an open test logged honestly rather than assumed).
+
+---
+
+## 7. Related Prior Work
+
+Spinning is not the first proposal to separate knowledge from a model's weights. It should be read as a specific, infrastructure-constrained instance of an active line of work, not a novel primitive:
+
+- **Retrieval-Augmented Generation (RAG)** — the general pattern of retrieving documents and conditioning generation on them. Spinning's loop is a RAG loop with an explicit no-shortcut rule and a graph (rather than flat document store) as the retrieval target.
+- **RETRO (Retrieval-Enhanced Transformer)** — demonstrated that a smaller model with retrieval access to a large external corpus can match much larger models trained to memorize that corpus, which is close to Spinning's underlying bet, but RETRO's retrieval mechanism is built into model architecture and training, not bolted on at inference time by an individual operator.
+- **GraphRAG** — retrieval over a constructed knowledge graph rather than flat chunks, closest in shape to Section 4's loop. GraphRAG work is generally framed around improving answer quality and reducing hallucination at organizational scale; Spinning's distinct claim is that the same shape of system is operable by one person with no training infrastructure and no team.
+- **Cyc and earlier symbolic/neural hybrids** — much earlier attempts to keep knowledge explicit and external to a reasoning engine. Spinning differs mainly in using a modern LLM (rather than a hand-built inference engine) as the reasoning layer, and modern embedding-based retrieval (rather than hand-coded logic rules) as the traversal mechanism.
+
+What is not already well-covered in this list, and is the actual thing worth defending: the claim that this specific combination — off-the-shelf model, vendor-neutral adapter layer, no training, consumer hardware, single operator — is sufficient. That is an infrastructure and accessibility claim, not a modeling claim, and it should be evaluated as one.
+
+---
+
+## 8. Relationship to the Rest of This Corpus
+
+- **MPLPB** builds the public, recoverable library — the artifact and revision discipline a graph like this needs to stay trustworthy over time.
+- **Rabbit Hole** builds the adapter, indexing, and hybrid-search layer Spinning's graph runs on.
+- **Externalized Continuity / the Navigator** builds the human-facing version of the same reentrant loop, and the mode-control layer that governs *how* the hub model should behave once it has retrieved graph content (strict_tool_mode for precision tasks, hard_reality_mode as the non-negotiable override for safety-relevant queries, etc.).
+- **Spinning** is the piece that states, explicitly, how the model itself should be used against all of the above: as a reasoning and traversal engine, never as a substitute for the graph.
+
+None of these four documents requires the others to be useful individually. Together, they describe one system: a publicly recoverable knowledge graph (MPLPB, Rabbit Hole), navigated by a disciplined, mode-aware reasoning loop (Externalized Continuity, Spinning), buildable and operable by one person from a browser.
+
+---
+
+## 9. Conclusion
+
+The strongest version of this idea is not "train a model that doesn't memorize knowledge." It is: **discipline an existing model into never relying on the knowledge it happens to have memorized, and make the infrastructure that enforces that discipline light enough for one person to run.**
+
+That is a smaller claim than v1 made. It is also one this paper can actually defend, build, and falsify — which the original could not.
+
+---
+
+## Philosophical Note
+
+A librarian does not need to have memorized every book to be useful. They need to know where things are, how they connect, and which edition is current. This paper's earlier version asked whether a language model could be *trained* to work that way. This version asks a narrower and more honest question: can an ordinary model be *used* that way, by one person, with tools that already exist? The infrastructure claim is smaller. It is also the one that can actually be tested.
+
+— MDM
+
+---
+
+## Appendix: The Falsifier Test, Specified
+
+To run the test described in Section 6:
+
+1. Select N queries whose correct answers require content that exists only in the private graph (not in the hub model's likely training data — e.g., an unpublished document, an internal term, a recent revision).
+2. Run each query twice: once with the graph connected and queryable, once with the graph disconnected or empty.
+3. Score both runs for correctness and specificity against a fixed rubric, blind to which condition produced which answer.
+4. If connected and disconnected performance are statistically indistinguishable for graph-dependent queries, the architecture has failed for that content class and the claim in Section 2 must be narrowed or withdrawn for it.
+5. Log the result — pass or fail — as a dated entry, per the revision discipline MPLPB §9 Step 6 requires. Do not omit a failing run.

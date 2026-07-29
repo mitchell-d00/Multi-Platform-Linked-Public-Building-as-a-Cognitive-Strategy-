@@ -1,0 +1,203 @@
+Category: Specification / Architecture
+Subcategory: Main Index / Integration Contract
+Document ID: COMBINATOR-001
+Last Updated: 2026-07-09 v1
+Owner: Mitchell D. McPhetridge
+Summary: This is the top-level integration document for the five-module corpus. Each of the five papers stands alone as a complete artifact; this document does not restate them. Its single job is to specify the seams between modules — what each one emits, what each one consumes — and to describe what happens when they are combined in every useful configuration: use one, use two, use three, use all. It reports amplifying effects (where a pair is worth more than the sum) and adverse effects (failure modes that only exist once modules are combined and that no single paper owns). It is written to the same complete-artifact and falsifier discipline as the modules it indexes.
+When to use this document:
+- Deciding which subset of the five modules to deploy for a given task
+- Onboarding a stateless AI session that needs the map before the territory
+- Diagnosing a failure that no single module's failure-mode list explains (combination failures live here)
+- Locating the interface contract for any module-to-module seam
+Related documents:
+- MPLPB v3 — Multi-Platform Linked Public Building for Stateless AI Continuity (recoverability + revision substrate)
+- Rabbit Hole Internet Indexer Blueprint v2 (adapter + index + hybrid-search layer)
+- Externalized Continuity at Scale, Expanded (Navigator loop + mode control)
+- Spinning v2 (usage protocol: model as reasoning/traversal engine, never as memory)
+- Mythic Logic GPT Companion Architecture v2 (the composed, deployed instance of the four above)
+Back to: Main Index (this document is the Main Index for the integration layer)
+
+---
+
+# The Five-Module Combinator
+
+## An Integration Contract and Combination-Effects Map
+
+Mitchell D. McPhetridge
+Independent Researcher
+July 2026 (v1)
+
+---
+
+## 0. What This Document Is, and Is Not
+
+The five papers in this corpus were each written to stand alone. That was deliberate, and it should stay that way: a reader who needs only the indexer should not have to swallow the whole system to use it. But standalone-ness creates a gap. A reader with all five has no single place that says *how they connect*, *what combining them buys*, and — the part usually left unwritten — *what breaks only when they are combined*.
+
+This document fills exactly that gap and nothing else. It does not summarize the modules; each carries its own summary. It specifies two things the individual papers cannot, because each is visible only from above:
+
+1. **The seam contract** — for every pair that touches, what crosses the boundary, stated as consumes/emits rather than prose.
+2. **The combination-effects map** — for the useful subsets (singles, pairs, triples, full set), the amplifying effect and the adverse effect, where "adverse effect" means a failure mode that does not exist in any single module and therefore is owned by no single paper.
+
+An unowned failure mode is one nobody implements a guard for. That is the specific risk this document exists to close. It is the combinator's own answer to the pruning-ownership problem the corpus repeatedly names but leaves homeless.
+
+---
+
+## 1. The Five Modules, as Roles
+
+Stated as roles rather than contents, so the seams below have something to attach to:
+
+- **MPLPB** — the *substrate*. Makes the whole thing publicly recoverable and permanently revisable. Owns: revision discipline, timestamps, recoverability testing.
+- **Rabbit Hole** — the *plumbing*. Turns any source (disk, FTP, cloud, crawl) into a permission-aware, hybrid-searchable index behind one adapter interface. Owns: source abstraction, chunking, hybrid retrieval, access control.
+- **Externalized Continuity / Navigator** — the *governor*. Human-legible navigation loop plus the mode-control layer that decides how the model may behave once it has content. Owns: header-block discipline, routing rules, mode profiles, the hard_reality_mode override.
+- **Spinning** — the *usage protocol*. Forbids the model from answering from parametric memory when the graph can be queried. Owns: the no-shortcut rule and its falsifier.
+- **Mythic Logic Companion** — the *instance*. The actual deployed system that composes the four above into one running thing.
+
+A one-line mnemonic: MPLPB keeps it findable, Rabbit Hole makes it fetchable, the Navigator keeps it governed, Spinning keeps it honest, Mythic Logic makes it real.
+
+---
+
+## 2. The Seam Contract
+
+Each row is a directed boundary: what the upstream module emits and the downstream module consumes. This is the interface someone would wire up if they had only these two papers.
+
+### 2.1 Navigator → Rabbit Hole (header blocks become index metadata)
+- **Emits:** complete-artifact header blocks — Category, Document ID, When-to-use, Related, Back-to, timestamp/version.
+- **Consumes:** Rabbit Hole's `get_metadata()` ingests those fields as first-class index fields, not free text.
+- **Contract term:** every header field is an indexable, filterable dimension. "When to use" becomes a retrieval signal; "Back to" and "Related" become graph edges. Without this, Rabbit Hole indexes raw text and loses the pre-orientation the Navigator paid for.
+
+### 2.2 Rabbit Hole → Spinning (index becomes the graph)
+- **Emits:** chunked, hybrid-searchable, permission-tagged index entries.
+- **Consumes:** Spinning's Semantic Anchor and Relationship Expansion steps run *on* this index; the graph edges are the Related/Back-to links plus supersession pointers.
+- **Contract term:** Spinning adds no new indexing approach. It requires the index expose (a) nearest-node lookup by embedding and (b) edge traversal. Rabbit Hole's hybrid layer supplies the first; the Navigator's cross-references supply the second. Spinning is the loop that walks both.
+
+### 2.3 Spinning → Navigator mode-control (retrieval feeds behavior)
+- **Emits:** retrieved graph nodes, each carrying its declared scope/category and any attached falsifier.
+- **Consumes:** the mode controller reads the *content category* of what was retrieved to bias mode selection (a retrieved contract or medical node biases toward hard_reality_mode).
+- **Contract term:** this is the safety-critical seam. Retrieval is not just answer material; it is a mode-detection signal. A node tagged legal/medical must be able to trip hard_reality_mode *before* the model composes an answer from it.
+
+### 2.4 MPLPB → everything (the substrate wraps all of it)
+- **Emits:** revision discipline, timestamps, recoverability standard, the falsifier-logging convention.
+- **Consumes:** every other module publishes its versions, supersessions, and falsifier results into MPLPB's public trail.
+- **Contract term:** MPLPB does not sit in the runtime data path — it is not queried per turn. It is the out-of-band discipline that keeps the other three trustworthy over time. Its seam is temporal, not per-request.
+
+### 2.5 All four → Mythic Logic (composition into an instance)
+- **Consumes:** all of the above, wired into one deployed companion.
+- **Contract term:** Mythic Logic is where the seams are either honored or silently violated. It is the test surface for whether the contract above is real or aspirational.
+
+---
+
+## 3. Combination-Effects Map
+
+The core of the document. For each configuration: the amplifying effect (why combine), and the adverse effect (what breaks that neither module's own failure list catches).
+
+### 3.1 Singles — what each is worth alone, and its ceiling
+
+- **Rabbit Hole alone** — a working permission-aware hybrid search over any source. Ceiling: it retrieves, but nothing governs how the model *uses* what it retrieves, and nothing stops the model answering from memory instead. Useful; ungoverned.
+- **Navigator alone** — clean human navigation and mode discipline over a hand-maintained document set. Ceiling: retrieval is by human memory of structure; it does not scale past the few-dozen-item wall its own parent paper names.
+- **Spinning alone** — a no-shortcut usage rule with no graph to enforce it against. Ceiling: it is a discipline with nothing to discipline. Its own falsifier is untestable without an index.
+- **MPLPB alone** — a recoverable, revisable public trail that a stateless agent can reconstruct. Ceiling: recoverability is not usefulness in-session; it tells you the corpus can be rebuilt, not that any single session runs well.
+- **Mythic Logic alone** — cannot stand alone by definition; it *is* the composition. Listed for completeness.
+
+The honest read: only Rabbit Hole and MPLPB deliver standalone value cleanly. Navigator and Spinning are real but incomplete solo — they are governance and discipline layers, and governance with nothing beneath it is theater.
+
+### 3.2 Pairs — the ones worth naming
+
+**Rabbit Hole + Navigator** (plumbing + governor)
+- *Amplifying:* header blocks become retrieval signals (seam 2.1). Search stops returning fragments and starts returning pre-oriented wholes. This is the single highest-value pair — it directly attacks the "retrieval returns fragments" failure both the continuity paper and MPLPB name.
+- *Adverse:* **metadata-trust inheritance.** Once the Navigator's header fields are indexed as authoritative filter dimensions, a wrong or stale "When to use" or a mis-tagged category silently steers retrieval. A single mislabeled node is now a ranking error, not just a bad doc. Neither paper owns this: Rabbit Hole assumes metadata is correct; the Navigator assumes metadata is read by humans who can sanity-check it. Combined, a machine trusts it unsanitized. **Guard (owned here):** header fields used as index filters must be validated at index time, and supersession must clear the superseded node's tags, not just append a new version.
+
+**Rabbit Hole + Spinning** (plumbing + usage protocol)
+- *Amplifying:* Spinning's loop finally has a real graph to run on; Rabbit Hole's hybrid retrieval finally has a rule forcing it to be *used* rather than bypassed. Spinning's falsifier (does the model still answer with the graph empty?) becomes runnable.
+- *Adverse:* **empty-graph masking.** Rabbit Hole's hybrid search always returns *something* — BM25 will surface a weak lexical match even when no real answer exists. That non-empty return can mask exactly the condition Spinning's falsifier is trying to detect: the model looks like it used the graph because retrieval returned rows, while it actually answered from memory and the rows were noise. **Guard (owned here):** Spinning's falsifier test must run against a *disconnected* graph, not merely a low-relevance one, and must score whether cited nodes actually justify the answer — retrieval returning rows is not evidence the rows were used.
+
+**Navigator + Spinning** (governor + usage protocol)
+- *Amplifying:* the two reentrant loops align — Main Index → Sub-Index → Doc → Back (human) mirrors Query → Anchor → Expansion → Filter → Reentry (model). Same shape, two audiences. Mode control now governs the model *after* Spinning forces retrieval, so behavior is disciplined on top of honest sourcing.
+- *Adverse:* **mode/loop deadlock.** Spinning says re-query until the gap closes; hard_reality_mode says stop and flag uncertainty explicitly. On a safety-relevant query with a thin graph, these pull opposite directions — one wants another retrieval pass, the other wants to halt and disclose. Unresolved, the system either loops or prematurely halts. **Guard (owned here):** hard_reality_mode's halt-and-flag takes priority over Spinning's re-query; an unresolved safety-relevant gap must surface as stated uncertainty, not trigger silent additional passes. Priority order: safety override > retrieval completeness.
+
+**MPLPB + any runtime module** (substrate + plumbing/governor/protocol)
+- *Amplifying:* runtime behavior becomes publicly auditable and revisable; falsifier results get logged rather than lost. This is what turns a running system into a *defensible* one.
+- *Adverse:* **audit-lag divergence.** MPLPB's discipline is out-of-band (seam 2.4) — it updates on publish, not per turn. A fast-moving runtime can drift ahead of its published trail, so the public record describes a superseded system. Recoverability then reconstructs the *wrong* version faithfully. **Guard (owned here):** any runtime change to routing rules, mode triggers, or the no-shortcut rule is a publish event, not just a config change. The substrate must not lag the behavior it certifies.
+
+### 3.3 Triples — where it starts being a system
+
+**Rabbit Hole + Navigator + Spinning** (plumbing + governor + protocol, minus substrate)
+- *Amplifying:* this is the complete *runtime*: oriented artifacts, indexed as governed metadata, retrieved by a loop that forbids memory shortcuts, with mode control over the result. Everything needed to run well in-session is present.
+- *Adverse:* **no revision floor.** Without MPLPB, this triple runs well and forgets honestly nothing — there is no discipline forcing supersession, no falsifier log, no recoverability. It will happily index and retrieve stale nodes forever because pruning is still unowned. This is the exact failure the corpus names most and fixes least. The triple makes it *worse*, because good retrieval over an unpruned graph surfaces stale content more confidently. **Guard (owned here):** do not run this triple in any persistent/long-lived setting without MPLPB's revision discipline attached. Acceptable for one-shot or ephemeral tasks; not for a standing corpus.
+
+**MPLPB + Navigator + Spinning** (substrate + governor + protocol, minus plumbing)
+- *Amplifying:* fully disciplined and recoverable, with honest usage — for a small, hand-maintained corpus.
+- *Adverse:* **the scaling wall returns.** Without Rabbit Hole's index, retrieval is back to human memory of structure. Spinning's loop has nowhere real to anchor. Fine below the few-dozen-item line; collapses above it. This triple is the "well-run notebook" — disciplined but manual.
+
+**MPLPB + Rabbit Hole + Spinning** (substrate + plumbing + protocol, minus governor)
+- *Amplifying:* recoverable, indexed, honestly-sourced retrieval at scale.
+- *Adverse:* **ungoverned output.** No mode control means no hard_reality_mode override. The system retrieves honestly and then answers a medical or legal query in whatever register it lands in. This is the most *dangerous* triple, because it is competent enough to be trusted and missing exactly the safety governor. **Guard (owned here):** never deploy the governor-less triple against any surface where legal/medical/high-stakes queries can arrive. The missing module is the safety one.
+
+### 3.4 The Full Set — Mythic Logic as the composed instance
+
+- *Amplifying:* every seam honored — recoverable substrate, indexed plumbing, governed behavior, honest usage, deployed as one companion. This is the design target and the only configuration where each module covers another's ceiling.
+- *Adverse (the failure modes that exist ONLY at full composition):*
+  - **Seam-violation invisibility.** With all five running, a broken seam (e.g., header fields silently not reaching the index, or retrieved-node category not reaching the mode controller) does not announce itself — the system keeps producing plausible output. The more complete the composition, the easier a broken contract hides. **Guard:** each seam in Section 2 needs a liveness check — a periodic test that the field actually crossed the boundary, not an assumption that it did.
+  - **Compound trust.** Each module trusts its upstream. Navigator trusts its own metadata; Rabbit Hole trusts the Navigator's metadata; Spinning trusts Rabbit Hole's retrieval; mode control trusts Spinning's retrieved categories. A single upstream error propagates through all four looking like signal. This is the metadata-trust and empty-graph-masking adverse effects from the pairs, now *chained*. **Guard:** the falsifier discipline must run end-to-end, not per module — MPLPB's Section 9 logging should include at least one whole-pipeline adversarial reconstruction, not only per-paper tests.
+  - **FM10 at the seams.** MPLPB's own FM10 (untracked prompt-surface injection) has more surface area in a five-module system: every seam is a place an untracked assumption can enter and be laundered into apparent retrieval. The corpus already logged one real FM10 instance; a composed system multiplies the entry points. **Guard:** treat each seam as an FM10 checkpoint, not only the outermost prompt.
+
+---
+
+## 4. Selection Guidance (the "use one / two / three / all" answer)
+
+A direct decision aid, since that was the point.
+
+- **One-shot factual task, ephemeral:** Rabbit Hole alone. Don't pay for governance you'll discard.
+- **Small hand-maintained knowledge set, one person:** Navigator + MPLPB. Disciplined notebook; no index needed below the wall.
+- **Scaled retrieval you'll run repeatedly, no safety surface:** Rabbit Hole + Navigator + Spinning — but only if it's not persistent. If it persists, add MPLPB (see 3.3 adverse).
+- **Anything where legal/medical/high-stakes queries can arrive:** the governor (Navigator mode control) is non-optional. Never run a configuration missing it against that surface (see 3.3, governor-less triple).
+- **A standing, public, defensible corpus:** all five. This is the only configuration where pruning, safety, honesty, retrieval, and recoverability are each owned by something. Accept the full-composition adverse effects in Section 3.4 as the cost, and run the seam liveness checks.
+
+The through-line: **add MPLPB the moment the system persists, and never drop the governor when the query surface includes real-world stakes.** Those two rules prevent the two worst adverse configurations.
+
+---
+
+## 5. What This Document Does Not Yet Establish (Open Gaps)
+
+Held to the corpus's own standard: named gaps, not smoothed ones.
+
+- **The seam liveness checks in Section 3.4 are specified but unbuilt.** They are the combinator's equivalent of Spinning's unrun falsifier — logged as required-before-stronger-claim, not assumed done.
+- **Pruning ownership is assigned here but not mechanized.** This document assigns unowned failure modes to guards, but a guard stated in prose is still not a running check. The combinator closes the *ownership* gap (naming what owns each cross-cutting failure); it does not yet close the *implementation* gap. That distinction is exactly the one MPLPB §10 draws about its own largest claims.
+- **No whole-pipeline adversarial reconstruction has been run.** MPLPB Step 7 logged a corpus-level reconstruction; no one has yet run an adversarial test that a *broken seam* is detected end-to-end. Until then, Section 3.4's compound-trust guard is a recommendation, not a demonstrated defense.
+
+---
+
+## 6. Falsifier for This Document
+
+Stated explicitly, per corpus standard:
+
+**If the five modules can be composed into Mythic Logic and run correctly with any seam in Section 2 deliberately severed — and no combination-effect from Section 3 manifests — then this document's central claim is false.** The claim is that these seams are load-bearing and that combining modules produces effects absent from any single module. Sever a seam (e.g., stop passing header fields to the index, or stop passing retrieved-node category to the mode controller) and the predicted adverse effect (mis-steered retrieval; ungoverned safety output) should appear. If it does not — if the system is indifferent to the seam — then the seam was not real and this document over-specified the coupling.
+
+This test has not been run. It is logged as the first required step, following the discipline Spinning §6 and MPLPB §9 Step 7 apply to their own claims.
+
+---
+
+## Philosophical Note
+
+The individual papers each earn their keep by being narrow. This one earns its keep only if the connections between them are real — and the honest way to prove a connection is real is to show what breaks when you cut it. A combinator that only listed the good effects of combining things would be marketing. The adverse-effects column is the load-bearing half: it is where the seams prove they exist, by naming what fails when they fail. The goal is not a system that looks whole. It is a system whose wholeness can be tested one seam at a time.
+
+— MDM
+
+---
+
+## Appendix: Seam-and-Effect Quick Reference
+
+| Configuration | Amplifying effect | Adverse effect (owned here) |
+|---|---|---|
+| Rabbit Hole + Navigator | Retrieval returns oriented wholes | Metadata-trust inheritance |
+| Rabbit Hole + Spinning | Falsifier becomes runnable | Empty-graph masking |
+| Navigator + Spinning | Two loops align; disciplined behavior | Mode/loop deadlock |
+| MPLPB + runtime module | Publicly auditable + revisable | Audit-lag divergence |
+| RH + Nav + Spinning (no MPLPB) | Complete runtime | No revision floor (worse over time) |
+| MPLPB + Nav + Spinning (no RH) | Disciplined + recoverable | Scaling wall returns |
+| MPLPB + RH + Spinning (no Nav) | Recoverable indexed retrieval | Ungoverned output (most dangerous) |
+| All five (Mythic Logic) | Every ceiling covered | Seam-violation invisibility; compound trust; FM10 at seams |
+
+Priority rules that resolve the worst adverse configs:
+1. Add MPLPB the moment the system persists.
+2. Never drop the governor (mode control) when real-world-stakes queries can arrive.
+3. Safety override outranks retrieval completeness (resolves mode/loop deadlock).
