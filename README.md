@@ -144,6 +144,9 @@ Use the Fifteen Rules and Pings methodology to diagnose any black-box system's i
 
 ## License & Attribution
 
+Original project material is available under the [MIT License](LICENSE). Third-party material retains its own notices. See [license scope and retained grants](LICENSE_SCOPE.md).
+
+
 All work by Mitchell D. McPhetridge.
 
 This corpus is structured as a worked epistemic case study demonstrating MPLPB methodology. Each piece is designed to survive translation across formats and platforms, maintain semantic invariance under retrieval, and generate constraint pressure that prevents narrative self-sealing.
